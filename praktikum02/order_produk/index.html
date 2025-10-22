@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pemesanan Produk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Form Pemesanan Produk</h1>
+    <form action="output.php" method="POST">
+      <fieldset>
+        <legend>Informasi Pemesan</legend>
+        <label>Nama:</label>
+        <input type="text" name="nama" required><br>
+
+        <label>Alamat:</label>
+        <input type="text" name="alamat" required><br>
+
+        <label>Nomor Telepon:</label>
+        <input type="text" name="telepon" required><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required><br>
+
+        <label>Instruksi Pengiriman:</label>
+        <textarea name="instruksi" rows="3" placeholder="Maksimal 400 karakter"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pilih Produk</legend>
+        <label>Jenis Produk:</label><br>
+        <input type="radio" name="produk" value="Baju" checked> Baju<br>
+        <input type="radio" name="produk" value="Celana"> Celana<br>
+        <input type="radio" name="produk" value="Sepatu"> Sepatu<br>
+        <input type="radio" name="produk" value="Tas"> Tas<br>
+
+        <label>Warna Produk:</label><br>
+        <input type="checkbox" name="warna[]" value="Hitam"> Hitam<br>
+        <input type="checkbox" name="warna[]" value="Putih"> Putih<br>
+        <input type="checkbox" name="warna[]" value="Merah"> Merah<br>
+        <input type="checkbox" name="warna[]" value="Biru"> Biru<br>
+
+        <label>Jumlah:</label>
+        <select name="jumlah">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </fieldset>
+
+      <div class="tombol">
+        <input type="submit" value="Pesan Sekarang">
+        <input type="reset" value="Reset">
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Black Goose Bistro Pizza-on-Demand</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="container-form-order-pizza">
+    <div class="title-form-box">
+      <h3 class="title-form">Black Goose Bistro Pizza-on-Demand</h3>
+    </div>
+
+    <div class="description-form">
+      <p class="description-text">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam praesentium dolor dolorum qui corrupti. Quos quas voluptatibus sequi fuga officiis quia fugit libero recusandae laboriosam, nulla accusantium vel quo odit.
+      </p>
+    </div>
+
+    <div class="form-box">
+      <p>Your Information</p>
+      <form action="output.php" method="post" id="pizza-order-form">
+
+        <!-- Name -->
+        <div id="name-field">
+          <label for="name">Name:</label>
+          <input type="text" name="name" id="name" required minlength="4" placeholder="At least 4 characters">
+        </div>
+
+        <!-- Address -->
+        <div id="address-field">
+          <label for="address">Address:</label>
+          <input type="text" name="address" id="address">
+        </div>
+
+        <!-- Phone -->
+        <div id="phone-field">
+          <label for="phone">Telephone Number:</label>
+          <input type="tel" name="phone" id="phone" required placeholder="Enter your telephone number">
+        </div>
+
+        <!-- Email -->
+        <div id="email-field">
+          <label for="email">Email:</label>
+          <input type="email" name="email" id="email" required placeholder="Enter your email">
+        </div>
+
+        <!-- Delivery Instructions -->
+        <div id="delivery-instructions-field">
+          <label for="instructions">Delivery Instructions:</label>
+          <textarea name="instructions" id="instructions"
+            minlength="10" maxlength="400" cols="40" rows="4"
+            placeholder="No more than 400 characters long"></textarea>
+        </div>
+
+        <!-- Pizza Specs -->
+        <div id="pizza-specs">
+          <p id="pizza-specs-title">Design Your Dream Pizza:</p>
+          <span>Pizza Specs</span>
+
+          <!-- Crust Choices -->
+          <div id="pizza-crust-field">
+            <p>Crust (Choose one):</p>
+
+            <div id="classic-white-choice">
+              <label for="classic-white">
+                <input type="radio" name="pizza-crust" value="Classic White" id="classic-white"> Classic White
+              </label>
+            </div>
+
+            <div id="multigrain-choice">
+              <label for="multigrain">
+                <input type="radio" name="pizza-crust" value="Multigrain" id="multigrain"> Multigrain
+              </label>
+            </div>
+
+            <div id="cheese-stuffed-crust-choice">
+              <label for="cheese-stuffed-crust">
+                <input type="radio" name="pizza-crust" value="Cheese-stuffed crust" id="cheese-stuffed-crust"> Cheese-stuffed crust
+              </label>
+            </div>
+
+            <div id="gluten-free-choice">
+              <label for="gluten-free">
+                <input type="radio" name="pizza-crust" value="Gluten-free" id="gluten-free"> Gluten-free
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toppings -->
+        <div id="toppings-field">
+          <p>Toppings (Choose as many as you want):</p>
+
+          <div id="pepperoni-choice">
+            <label for="pepperoni">
+              <input type="checkbox" name="toppings[]" id="pepperoni" value="Pepperoni"> Pepperoni
+            </label>
+          </div>
+
+          <div id="red-sauce-choice">
+            <label for="red-sauce">
+              <input type="checkbox" name="toppings[]" id="red-sauce" value="Red Sauce" checked> Red Sauce
+            </label>
+          </div>
+
+          <div id="white-sauce-choice">
+            <label for="white-sauce">
+              <input type="checkbox" name="toppings[]" id="white-sauce" value="White Sauce"> White Sauce
+            </label>
+          </div>
+
+          <div id="mozzarella-cheese-choice">
+            <label for="mozzarella-cheese">
+              <input type="checkbox" name="toppings[]" id="mozzarella-cheese" value="Mozzarella Cheese"> Mozzarella Cheese
+            </label>
+          </div>
+
+          <div id="mushrooms-choice">
+            <label for="mushrooms">
+              <input type="checkbox" name="toppings[]" id="mushrooms" value="Mushrooms"> Mushrooms
+            </label>
+          </div>
+
+          <div id="peppers-choice">
+            <label for="peppers">
+              <input type="checkbox" name="toppings[]" id="peppers" value="Peppers"> Peppers
+            </label>
+          </div>
+
+          <div id="anchovies-choice">
+            <label for="anchovies">
+              <input type="checkbox" name="toppings[]" id="anchovies" value="Anchovies"> Anchovies
+            </label>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div id="quantity-field">
+          <p>Quantity:</p>
+          <label for="quantity">
+            How many pizzas:
+            <input type="number" id="quantity" name="quantity" min="1" max="6" value="1" required>
+          </label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button type="submit" name="submit">Bring me a pizza!</button>
+          <button type="reset" name="reset">Reset</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* style.css - harus berada di folder yang sama dengan cssbox2.html */
+
+/* reset sederhana */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f2f2f2;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  padding: 30px 0;
+}
+
+/* bingkai mirip jendela browser pada gambar */
+.browser-mock {
+  width: 520px;               /* ukuran sesuai contoh */
+  margin: 0 auto;
+  border: 2px solid #999;
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+}
+
+/* bagian atas (address bar kecil) */
+.browser-top {
+  background: #e6e6e6;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #bdbdbd;
+  font-size: 12px;
+  color: #333;
+}
+.browser-buttons { width: 80px; color:#222; }
+.address {
+  flex: 1;
+  background: #fff;
+  padding: 6px 8px;
+  border: 1px solid #cfcfcf;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+/* halaman konten dalam bingkai */
+.page {
+  padding: 16px;
+}
+
+/* kotak header hijau (panjang) */
+.box.header-green{
+  height: 42px;
+  background: #bfe6b0; /* hijau muda */
+  border: 2px solid #b3d7a0;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+/* baris yang berisi kolom kiri & kanan */
+.row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+/* kolom kiri: lebar tetap kecil */
+.col-left { width: 100px; }
+
+/* kolom kanan: sisanya */
+.col-right { flex: 1; }
+
+/* kotak-kotak umum */
+.box {
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* kotak kecil kuning (kiri) */
+.box.small {
+  width: 100%;
+  height: 80px;
+  background: #fff176;          /* kuning */
+  border: 2px solid #d9c94a;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06) inset;
+}
+
+/* gambar di dalam kotak kuning */
+.box.small img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+/* kotak besar kanan */
+.box.large {
+  height: 100px;
+  padding: 10px;
+  color: #fff;
+  text-align: left;
+}
+
+/* warna oranye & biru sesuai tugas */
+.orange { background: #ff5b2e; border: 2px solid #d95320; } /* oranye */
+.blue   { background: #4bd0f5; border: 2px solid #32b8e6; } /* biru */
+
+/* teks deskripsi di dalam kotak kanan */
+.desc { font-size: 14px; line-height: 1.2; color: #fff; }
+
+/* Garis pemisah tipis antar kotak sesuai gambar */
+.page > .row + .row { margin-top: 6px; }
+
+/* responsive kecil (opsional) */
+@media (max-width: 540px) {
+  .browser-mock { width: 95%; }
+  .row { flex-direction: column; align-items: stretch; }
+  .col-left { width: 100%; }
+  .box.large { height: 120px; }
+}

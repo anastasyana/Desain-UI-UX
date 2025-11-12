@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Teks Sederhana</title>
+    <style>
+        /* Gaya dasar untuk body */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Container utama editor */
+        .text-editor {
+            width: 400px; /* Lebar bisa disesuaikan */
+            border: 1px solid #ccc;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        /* Area Toolbar (tempat tombol-tombol) */
+        .toolbar {
+            padding: 8px;
+            background-color: #f8f8f8; /* Warna latar belakang toolbar */
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Penataan tombol dalam toolbar (menggunakan Flexbox untuk baris) */
+        .toolbar-row {
+            display: flex;
+            margin-bottom: 8px;
+            gap: 4px; /* Jarak antar tombol/grup */
+        }
+
+        /* Gaya untuk setiap tombol */
+        .toolbar-button, .dropdown-button {
+            background-color: #e0e0e0;
+            border: none;
+            padding: 6px 10px;
+            margin-right: 2px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 14px;
+            line-height: 1;
+            color: #333;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toolbar-button:hover, .dropdown-button:hover {
+            background-color: #d0d0d0;
+        }
+
+        /* Gaya khusus untuk tombol 'A' (dropdown) */
+        .dropdown-button {
+            padding: 6px 4px;
+        }
+
+        .dropdown-button span {
+            margin-right: 4px;
+        }
+
+        /* Gaya untuk area input teks (konten) */
+        .content-area {
+            height: 250px; /* Tinggi bisa disesuaikan */
+            padding: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: none; /* Mencegah user mengubah ukuran */
+            border: none;
+            width: calc(100% - 20px); /* Lebar 100% dikurangi padding */
+            outline: none; /* Hilangkan border fokus bawaan browser */
+            box-sizing: border-box; /* Padding dihitung dalam lebar total */
+            background-color: #fff;
+        }
+
+        /* Penataan grup tombol untuk membuat tampilan lebih rapi seperti di gambar */
+        .button-group {
+            display: flex;
+            margin-right: 8px;
+            border: 1px solid #ccc; /* Border grup */
+            border-radius: 3px;
+            overflow: hidden; /* Penting untuk border */
+        }
+
+        .button-group .toolbar-button, .button-group .dropdown-button {
+            border: none;
+            margin: 0;
+            border-radius: 0;
+            background-color: #fff;
+            padding: 6px 8px;
+        }
+        
+        /* Tombol di dalam grup berikan border tipis */
+        .button-group .toolbar-button:not(:last-child),
+        .button-group .dropdown-button:not(:last-child) {
+            border-right: 1px solid #ccc;
+        }
+        
+        .button-group .toolbar-button:hover, 
+        .button-group .dropdown-button:hover {
+            background-color: #eee;
+        }
+
+        /* Penyesuaian tombol untuk mencerminkan ikon pada gambar */
+        .icon {
+            font-size: 18px; /* Ukuran ikon */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="text-editor">
+    <div class="toolbar">
+        <div class="toolbar-row">
+            <div class="button-group">
+                <button class="toolbar-button" title="Menu">
+                    <span class="icon">⋮≡</span> </button>
+            </div>
+            <div class="button-group">
+                <button class="dropdown-button" title="Ukuran Font">
+                    <span>A</span><span class="icon">▼</span>
+                </button>
+                <button class="toolbar-button" title="Bold (Tebal)">
+                    <span class="icon">B</span>
+                </button>
+                <button class="toolbar-button" title="Italic (Miring)">
+                    <span class="icon">I</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="toolbar-row">
+            <div class="button-group">
+                <button class="toolbar-button" title="Daftar Poin">
+                    <span class="icon">≡</span> </button>
+                <button class="toolbar-button" title="Daftar Angka">
+                    <span class="icon">123</span> </button>
+            </div>
+            <div class="button-group">
+                <button class="toolbar-button" title="Rata Kiri">
+                    <span class="icon">☰</span> </button>
+                <button class="toolbar-button" title="Rata Tengah">
+                    <span class="icon">═</span> </button>
+                <button class="toolbar-button" title="Rata Kanan">
+                    <span class="icon">▤</span> </button>
+            </div>
+            <div class="button-group">
+                <button class="toolbar-button" title="Sisipkan Tautan">
+                    <span class="icon">🔗</span> </button>
+                <button class="toolbar-button" title="Hapus Pemformatan">
+                    <span class="icon">⛓️‍💥</span> </button>
+            </div>
+        </div>
+
+        <div class="toolbar-row">
+            <div class="button-group">
+                <button class="toolbar-button" title="Sisipkan Emoji">
+                    <span class="icon">😊</span> </button>
+                <button class="toolbar-button" title="Sisipkan Gambar">
+                    <span class="icon">🏞️</span> </button>
+            </div>
+            <div class="button-group">
+                <button class="toolbar-button" title="Aksesibilitas Visual">
+                    <span class="icon">🚫👁️</span> </button>
+                <button class="toolbar-button" title="Aksesibilitas Audio">
+                    <span class="icon">👂</span> </button>
+            </div>
+        </div>
+    </div>
+    
+    <textarea class="content-area" placeholder="Tulis di sini..."></textarea>
+</div>
+
+</body>
+</html>

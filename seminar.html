@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Seminar Tugas Akhir - SISTA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 20px;
+        }
+        .breadcrumb {
+            text-align: right;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        .breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .seminar-info {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .seminar-info span {
+            display: inline-block;
+            width: 100px; /* Adjust as needed for alignment */
+            font-weight: normal;
+        }
+        .seminar-info strong {
+            font-weight: normal; /* Override default strong bold */
+        }
+
+        .form-peserta {
+            border: 1px solid #000;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .form-peserta fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        .form-peserta legend {
+            font-weight: bold;
+            padding: 0 5px;
+            margin-left: -5px; /* Adjust to align with border */
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .form-row label {
+            width: 80px; /* Adjust label width for alignment */
+            text-align: left;
+            margin-right: 10px;
+        }
+        .form-row input[type="text"],
+        .form-row select {
+            flex-grow: 1;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            max-width: 200px; /* Limit input width */
+        }
+        .form-row .radio-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            gap: 15px;
+        }
+        .form-row .radio-group label {
+            width: auto; /* Override label width for radio buttons */
+            margin-right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .form-row .radio-group input[type="radio"] {
+            margin-right: 5px;
+        }
+        button {
+            padding: 8px 20px;
+            background-color: #f0f0f0; /* Light gray background */
+            border: 1px solid #888; /* Darker border */
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 15px;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.2); /* Subtle shadow for 3D effect */
+        }
+        button:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sistem Informasi Seminar Tugas Akhir - SISTA</h1>
+
+        <div class="breadcrumb">
+            <a href="#">Home</a> &gt; <a href="#">Jadwal</a> &gt; <a href="#">Detail Jadwal</a> &gt; Daftar Peserta
+        </div>
+
+        <div class="seminar-info">
+            <div><span>Mahasiswa Seminar :</span> Diego Armando (0102002)</div>
+            <div><span>Judul :</span> Rancang Bangun Aplikasi Seminar Tugas Akhir Berbasis Web Menggunakan MVC Framework</div>
+            <div><span>Waktu :</span> Senin, 4 Januari 2021, 10:00</div>
+        </div>
+
+        <div class="form-peserta">
+            <fieldset>
+                <legend>Form Peserta Seminar</legend>
+                <div class="form-row">
+                    <label for="nim">NIM :</label>
+                    <input type="text" id="nim" name="nim">
+                </div>
+                <div class="form-row">
+                    <label for="nama">Nama :</label>
+                    <input type="text" id="nama" name="nama">
+                </div>
+                <div class="form-row">
+                    <label for="prodi">Prodi :</label>
+                    <select id="prodi" name="prodi">
+                        <option value="sistem_informasi" selected>Sistem Informasi</option>
+                        <option value="teknik_informatika">Teknik Informatika</option>
+                        <option value="manajemen">Manajemen</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Program :</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="program" value="d3"> D3</label>
+                        <label><input type="radio" name="program" value="s1_reguler" checked> S1 Reguler</label>
+                        <label><input type="radio" name="program" value="s1_fast_track"> S1 Fast Track</label>
+                        <label><input type="radio" name="program" value="s2"> S2</label>
+                    </div>
+                </div>
+                <button type="submit">Daftar</button>
+            </fieldset>
+        </div>
+    </div>
+
+</body>
+</html>

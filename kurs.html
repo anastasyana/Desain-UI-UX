@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Kurs Rupiah</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            color: #2a62b7; /* biru seperti pada contoh */
+        }
+
+        .box {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #2a62b7;
+            width: 350px;
+        }
+
+        input[type="number"] {
+            padding: 6px;
+            margin-top: 5px;
+            width: 160px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 6px 15px;
+            cursor: pointer;
+        }
+
+        .hasil {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function hitungKurs() {
+            const kurs = 14650; // 1 dollar = 14.650 rupiah
+            let rupiah = parseFloat(document.getElementById("rupiah").value);
+
+            if (isNaN(rupiah) || rupiah <= 0) {
+                alert("Masukkan jumlah rupiah yang valid!");
+                return;
+            }
+
+            let dollar = rupiah / kurs;
+
+            document.getElementById("output_dollar").innerHTML = dollar.toFixed(2);
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Soal 2: Menghitung Kurs Rupiah</h2>
+    <p>
+        Tulislah program untuk menghitung nilai kurs dollar diberikan inputan sejumlah uang rupiah, 
+        jika 1$ senilai 14.650 rupiah.
+    </p>
+
+    <div class="box">
+        <label>Masukkan jumlah uang (Rp):</label><br>
+        <input type="number" id="rupiah" placeholder="contoh: 50000">
+
+        <br>
+        <button onclick="hitungKurs()">Hitung</button>
+
+        <div class="hasil">
+            Hasil dalam Dollar: <span id="output_dollar">-</span> $
+        </div>
+    </div>
+
+</body>
+</html>

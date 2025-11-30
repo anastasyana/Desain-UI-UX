@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal 4: Menghitung Jumlah Dua Bilangan</title>
+    
+    <style>
+        /* CSS untuk Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        .calculator-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Pastikan padding termasuk dalam lebar */
+            font-size: 1.2em;
+            text-align: right; /* Angka berada di kanan */
+        }
+
+        .operator, .equals {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 5px 0;
+            display: block;
+        }
+
+        #hasil {
+            background-color: #e9e9e9;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-container">
+        <h2>Penjumlahan Bilangan</h2>
+
+        <input type="number" id="bilangan1" value="0" onchange="hitung()" placeholder="Masukkan Angka Pertama">
+        
+        <span class="operator">+</span>
+
+        <input type="number" id="bilangan2" value="0" onchange="hitung()" placeholder="Masukkan Angka Kedua">
+        
+        <span class="equals">=</span>
+        
+        <input type="text" id="hasil" value="0" readonly>
+    </div>
+
+    <script>
+        // JavaScript untuk Logika Perhitungan
+        function hitung() {
+            // 1. Ambil nilai dari input bilangan1 dan bilangan2
+            // document.getElementById('id') digunakan untuk mendapatkan elemen HTML.
+            let inputBil1 = document.getElementById('bilangan1').value;
+            let inputBil2 = document.getElementById('bilangan2').value;
+
+            // 2. Konversi nilai input (string) menjadi angka (float/number)
+            // parseFloat digunakan agar bisa menerima bilangan desimal.
+            // Jika input kosong atau bukan angka, gunakan 0 sebagai default.
+            let bil1 = parseFloat(inputBil1) || 0;
+            let bil2 = parseFloat(inputBil2) || 0;
+
+            // 3. Hitung jumlah kedua bilangan
+            let jumlah = bil1 + bil2;
+
+            // 4. Tampilkan hasilnya di elemen 'hasil'
+            // toLocaleString() digunakan untuk memformat angka dengan pemisah ribuan (opsional)
+            document.getElementById('hasil').value = jumlah.toLocaleString('id-ID'); 
+        }
+
+        // Panggil fungsi hitung saat halaman pertama kali dimuat 
+        // untuk memastikan hasil awal (0+0) ditampilkan.
+        window.onload = hitung;
+    </script>
+
+</body>
+</html>

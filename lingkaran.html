@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Luas dan Keliling Lingkaran</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            color: #2a62b7; /* biru seperti contoh */
+        }
+
+        .box {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #2a62b7;
+            width: 350px;
+        }
+
+        input[type="number"] {
+            padding: 6px;
+            margin-top: 5px;
+            width: 120px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 6px 15px;
+            cursor: pointer;
+        }
+
+        .hasil {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function hitung() {
+            let r = parseFloat(document.getElementById("jari").value);
+
+            if (isNaN(r) || r <= 0) {
+                alert("Masukkan jari-jari lingkaran yang valid!");
+                return;
+            }
+
+            let luas = Math.PI * r * r;
+            let keliling = 2 * Math.PI * r;
+
+            document.getElementById("output_luas").innerHTML = luas.toFixed(2);
+            document.getElementById("output_keliling").innerHTML = keliling.toFixed(2);
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Soal 1: Menghitung luas dan keliling lingkaran</h2>
+    <p>Tulislah program untuk menghitung luas dan keliling lingkaran diberikan jari-jari lingkaran!</p>
+
+    <div class="box">
+        <label>Masukkan jari-jari (r): </label><br>
+        <input type="number" id="jari" placeholder="contoh: 7">
+
+        <br>
+        <button onclick="hitung()">Hitung</button>
+
+        <div class="hasil">
+            Luas Lingkaran: <span id="output_luas">-</span> <br>
+            Keliling Lingkaran: <span id="output_keliling">-</span>
+        </div>
+    </div>
+
+</body>
+</html>
